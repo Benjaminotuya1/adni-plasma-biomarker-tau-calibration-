@@ -1,0 +1,37 @@
+================================================================================================
+1. EXACT PHYSIOLOGICAL STANDARDIZATION EQUATION (FULL COHORT N=668, 95% CIs) & WORKED EXAMPLES
+================================================================================================
+  Intercept   : beta = -3.43088 (SE=0.18464, 95% CI [-3.79278, -3.06898], p=2.844e-62)
+  egfr_10     : beta = -0.09422 (SE=0.01268, 95% CI [-0.11907, -0.06937], p=3.344e-13)
+  bmi_5       : beta = -0.07030 (SE=0.01717, 95% CI [-0.10395, -0.03665], p=4.749e-05)
+  log_ast_ref : beta = +0.19937 (SE=0.07084, 95% CI [+0.06052, +0.33821], p=5.034e-03)
+  dm_imp      : beta = +0.11611 (SE=0.05360, 95% CI [+0.01105, +0.22118], p=3.066e-02)
+
+Worked Examples (Observed p-tau217 = 0.250 pg/mL, AST = 24 U/L, DM = 0):
+  Patient A (eGFR=45, BMI=32): Adjusted p-tau217 = 0.181 pg/mL (-27.8%)
+  Patient B (eGFR=95, BMI=22): Adjusted p-tau217 = 0.251 pg/mL (+0.5%)
+  Patient C (eGFR=45, BMI=22): Adjusted p-tau217 = 0.157 pg/mL (-37.3%)
+
+================================================================================================
+2. REDUCED-eGFR (<60) SUBGROUP AUROC & SUBGROUP-MATCHED SENSITIVITY (ZERO-LEAKAGE CV)
+================================================================================================
+Reduced-eGFR (<60) Subgroup: N=119 (T-=85, T+=34)
+  Raw p-tau217               | SubAUC=0.951 [0.911, 0.981] | FPR@88.2%SubSens= 12.9% (11/85, 95%CI  7.4-21.7%) | FPR@85.3%SubSens= 11.8% (10/85, 95%CI  6.5-20.3%)
+  p-tau217/AB42 Ratio        | SubAUC=0.946 [0.903, 0.979] | FPR@88.2%SubSens= 15.3% (13/85, 95%CI  9.2-24.4%) | FPR@85.3%SubSens= 15.3% (13/85, 95%CI  9.2-24.4%)
+  eGFR-Stratified p-tau217   | SubAUC=0.947 [0.905, 0.979] | FPR@88.2%SubSens= 11.8% (10/85, 95%CI  6.5-20.3%) | FPR@85.3%SubSens= 11.8% (10/85, 95%CI  6.5-20.3%)
+  Equation-Only p-tau217     | SubAUC=0.963 [0.930, 0.988] | FPR@88.2%SubSens=  8.2% ( 7/85, 95%CI  4.0-16.0%) | FPR@85.3%SubSens=  5.9% ( 5/85, 95%CI  2.5-13.0%)
+  Parsimonious Clinical      | SubAUC=0.958 [0.923, 0.986] | FPR@88.2%SubSens=  8.2% ( 7/85, 95%CI  4.0-16.0%) | FPR@85.3%SubSens=  7.1% ( 6/85, 95%CI  3.3-14.6%)
+  M1-Deploy (Uncorr)         | SubAUC=0.942 [0.896, 0.977] | FPR@88.2%SubSens= 17.6% (15/85, 95%CI 11.0-27.1%) | FPR@85.3%SubSens= 17.6% (15/85, 95%CI 11.0-27.1%)
+  M2-Deploy (Calib)          | SubAUC=0.951 [0.908, 0.983] | FPR@88.2%SubSens= 16.5% (14/85, 95%CI 10.1-25.8%) | FPR@85.3%SubSens= 16.5% (14/85, 95%CI 10.1-25.8%)
+
+================================================================================================
+3. MATCHED-THRESHOLD (FIXED 85% OVERALL SENS) LONGITUDINAL DEMENTIA PROGRESSION IN eGFR < 60
+================================================================================================
+Reduced eGFR (<60) w/ follow-up: N=80, Dementia Conversions=6 (Non-progressors=74)
+  Raw p-tau217               | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 31.1% (23/74, 95%CI 21.7-42.3%)
+  p-tau217/AB42 Ratio        | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 23.0% (17/74, 95%CI 14.9-33.7%)
+  eGFR-Stratified p-tau217   | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 17.6% (13/74, 95%CI 10.6-27.8%)
+  Equation-Only p-tau217     | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 18.9% (14/74, 95%CI 11.6-29.3%)
+  Parsimonious Clinical      | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 17.6% (13/74, 95%CI 10.6-27.8%)
+  M1-Deploy (Uncorr)         | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 16.2% (12/74, 95%CI  9.5-26.2%)
+  M2-Deploy (Calib)          | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 13.5% (10/74, 95%CI  7.5-23.1%)

@@ -1,0 +1,64 @@
+====================================================================================================
+1. MECHANISTIC BIAS DECOMPOSITION ACROSS PLASMA BIOMARKERS (ADJUSTED FOR TAU-PET, CL, AGE, SEX, APOE4)
+====================================================================================================
+  p-tau217             (N=642) | eGFR z-b=-0.170 (SE=0.024, p=2.01e-12,  +9.9%/-10mL) | BMI z-b=-0.088 (SE=0.023, p=1.15e-04,  -6.7%/+5BMI)
+  p-tau217/AB42 ratio  (N=642) | eGFR z-b=-0.079 (SE=0.023, p=8.29e-04,  +4.7%/-10mL) | BMI z-b=-0.089 (SE=0.022, p=8.60e-05,  -7.1%/+5BMI)
+  AB42                 (N=642) | eGFR z-b=-0.338 (SE=0.037, p=9.66e-19,  +4.9%/-10mL) | BMI z-b=+0.021 (SE=0.036, p=5.47e-01,  +0.4%/+5BMI)
+  AB40                 (N=642) | eGFR z-b=-0.348 (SE=0.036, p=1.89e-20,  +4.8%/-10mL) | BMI z-b=+0.021 (SE=0.035, p=5.48e-01,  +0.4%/+5BMI)
+  AB42/AB40 ratio      (N=642) | eGFR z-b=-0.019 (SE=0.036, p=5.95e-01,  +0.2%/-10mL) | BMI z-b=+0.003 (SE=0.034, p=9.31e-01,  +0.0%/+5BMI)
+  NfL                  (N=535) | eGFR z-b=-0.295 (SE=0.035, p=6.20e-16,  +9.8%/-10mL) | BMI z-b=-0.156 (SE=0.034, p=7.18e-06,  -6.8%/+5BMI)
+  GFAP                 (N=535) | eGFR z-b=-0.115 (SE=0.036, p=1.62e-03,  +4.4%/-10mL) | BMI z-b=-0.140 (SE=0.035, p=8.89e-05,  -7.1%/+5BMI)
+
+====================================================================================================
+2. ZERO-LEAKAGE 10-FOLD CV (FOLD-INTERNAL TAU-PET CUTOFFS, NO BLOOD-PET GAP): MATCHED SENSITIVITY
+====================================================================================================
+
+--- Zero-Leakage CV @ Fixed 85% Overall Sensitivity ---
+  Raw p-tau217                   | AUC=0.938 | OvSens=85.6% OvFPR=14.0% | eGFR<60 FPR= 27.1% (23/85, 95%CI 18.8-37.3%) | Sens= 97.1% (33/34, 95%CI 85.1-99.5%) | chi2=17.43 (p=0.0002)
+  p-tau217/AB42 Ratio            | AUC=0.947 | OvSens=84.5% OvFPR=12.3% | eGFR<60 FPR= 16.5% (14/85, 95%CI 10.1-25.8%) | Sens= 88.2% (30/34, 95%CI 73.4-95.3%) | chi2= 2.96 (p=0.2272)
+  eGFR-Stratified p-tau217       | AUC=0.941 | OvSens=84.5% OvFPR=13.1% | eGFR<60 FPR= 14.1% (12/85, 95%CI  8.3-23.1%) | Sens= 85.3% (29/34, 95%CI 69.9-93.6%) | chi2= 5.47 (p=0.0647)
+  Equation-Only p-tau217         | AUC=0.950 | OvSens=85.1% OvFPR=10.3% | eGFR<60 FPR= 12.9% (11/85, 95%CI  7.4-21.7%) | Sens= 88.2% (30/34, 95%CI 73.4-95.3%) | chi2= 2.46 (p=0.2921)
+  Parsimonious Clinical          | AUC=0.947 | OvSens=85.1% OvFPR=11.5% | eGFR<60 FPR= 11.8% (10/85, 95%CI  6.5-20.3%) | Sens= 88.2% (30/34, 95%CI 73.4-95.3%) | chi2= 1.41 (p=0.4941)
+  M1-Deploy (Uncorr)             | AUC=0.956 | OvSens=84.0% OvFPR= 9.7% | eGFR<60 FPR= 14.1% (12/85, 95%CI  8.3-23.1%) | Sens= 82.4% (28/34, 95%CI 66.5-91.7%) | chi2= 4.04 (p=0.1328)
+  M2-Deploy (Calib)              | AUC=0.958 | OvSens=83.4% OvFPR= 6.8% | eGFR<60 FPR=  8.2% ( 7/85, 95%CI  4.0-16.0%) | Sens= 79.4% (27/34, 95%CI 63.2-89.7%) | chi2= 1.14 (p=0.5664)
+
+--- Zero-Leakage CV @ Fixed 90% Overall Sensitivity ---
+  Raw p-tau217                   | AUC=0.938 | OvSens=90.1% OvFPR=19.5% | eGFR<60 FPR= 35.3% (30/85, 95%CI 26.0-45.9%) | Sens=100.0% (34/34, 95%CI 89.8-100.0%) | chi2=22.12 (p=0.0000)
+  p-tau217/AB42 Ratio            | AUC=0.947 | OvSens=90.1% OvFPR=16.2% | eGFR<60 FPR= 20.0% (17/85, 95%CI 12.9-29.7%) | Sens= 91.2% (31/34, 95%CI 77.0-97.0%) | chi2= 5.21 (p=0.0739)
+  eGFR-Stratified p-tau217       | AUC=0.941 | OvSens=90.1% OvFPR=18.1% | eGFR<60 FPR= 20.0% (17/85, 95%CI 12.9-29.7%) | Sens= 91.2% (31/34, 95%CI 77.0-97.0%) | chi2= 8.94 (p=0.0115)
+  Equation-Only p-tau217         | AUC=0.950 | OvSens=90.6% OvFPR=16.6% | eGFR<60 FPR= 21.2% (18/85, 95%CI 13.8-31.0%) | Sens= 97.1% (33/34, 95%CI 85.1-99.5%) | chi2= 4.74 (p=0.0935)
+  Parsimonious Clinical          | AUC=0.947 | OvSens=89.5% OvFPR=16.4% | eGFR<60 FPR= 20.0% (17/85, 95%CI 12.9-29.7%) | Sens= 91.2% (31/34, 95%CI 77.0-97.0%) | chi2= 4.20 (p=0.1227)
+  M1-Deploy (Uncorr)             | AUC=0.956 | OvSens=88.4% OvFPR=11.1% | eGFR<60 FPR= 18.8% (16/85, 95%CI 11.9-28.4%) | Sens= 88.2% (30/34, 95%CI 73.4-95.3%) | chi2= 7.57 (p=0.0227)
+  M2-Deploy (Calib)              | AUC=0.958 | OvSens=89.0% OvFPR= 9.7% | eGFR<60 FPR= 12.9% (11/85, 95%CI  7.4-21.7%) | Sens= 82.4% (28/34, 95%CI 66.5-91.7%) | chi2= 2.31 (p=0.3143)
+
+  Zero-Leakage CV Paired Bootstrap AUROC Comparisons:
+    Equation-Only p-tau217 vs Raw p-tau217: dAUC=+0.0117 [+0.0049, +0.0186], p=0.0000
+    p-tau217/AB42 Ratio vs Raw p-tau217: dAUC=+0.0091 [+0.0016, +0.0176], p=0.0200
+    Equation-Only p-tau217 vs p-tau217/AB42 Ratio: dAUC=+0.0026 [-0.0062, +0.0110], p=0.5500
+    M2-Deploy (Calib) vs M1-Deploy (Uncorr): dAUC=+0.0024 [-0.0024, +0.0072], p=0.3520
+
+====================================================================================================
+3. AMYLOID-POSITIVE-ONLY (A+, N=282) AT MATCHED 85% SENSITIVITY (INCLUDING p-tau217/AB42 RATIO)
+====================================================================================================
+
+--- A+-Only (N=282) @ Fixed 85% Overall Sensitivity ---
+  Raw p-tau217                   | AUC=0.858 | OvSens=84.2% OvFPR=35.9% | eGFR<60 FPR= 64.0% (16/25, 95%CI 44.5-79.8%) | Sens= 96.6% (28/29, 95%CI 82.8-99.4%) | chi2=14.61 (p=0.0007)
+  p-tau217/AB42 Ratio            | AUC=0.860 | OvSens=84.2% OvFPR=37.6% | eGFR<60 FPR= 56.0% (14/25, 95%CI 37.1-73.3%) | Sens= 86.2% (25/29, 95%CI 69.4-94.5%) | chi2= 4.66 (p=0.0974)
+  eGFR-Stratified p-tau217       | AUC=0.863 | OvSens=85.5% OvFPR=34.2% | eGFR<60 FPR= 32.0% ( 8/25, 95%CI 17.2-51.6%) | Sens= 82.8% (24/29, 95%CI 65.5-92.4%) | chi2= 2.55 (p=0.2795)
+  Equation-Only p-tau217         | AUC=0.875 | OvSens=84.8% OvFPR=23.9% | eGFR<60 FPR= 28.0% ( 7/25, 95%CI 14.3-47.6%) | Sens= 89.7% (26/29, 95%CI 73.6-96.4%) | chi2= 0.40 (p=0.8182)
+  Parsimonious Clinical          | AUC=0.859 | OvSens=82.4% OvFPR=29.9% | eGFR<60 FPR= 28.0% ( 7/25, 95%CI 14.3-47.6%) | Sens= 86.2% (25/29, 95%CI 69.4-94.5%) | chi2= 0.42 (p=0.8124)
+  M1-Deploy (Uncorr)             | AUC=0.884 | OvSens=84.8% OvFPR=29.9% | eGFR<60 FPR= 44.0% (11/25, 95%CI 26.7-62.9%) | Sens= 82.8% (24/29, 95%CI 65.5-92.4%) | chi2= 3.02 (p=0.2206)
+  M2-Deploy (Calib)              | AUC=0.877 | OvSens=80.6% OvFPR=20.5% | eGFR<60 FPR= 32.0% ( 8/25, 95%CI 17.2-51.6%) | Sens= 75.9% (22/29, 95%CI 57.9-87.8%) | chi2= 2.66 (p=0.2641)
+
+====================================================================================================
+4. ADNI-3 -> ADNI-4 BLIND TEMPORAL VALIDATION (0 OVERLAP, ADNI-3 CUTOFFS) @ MATCHED 85% SENSITIVITY
+====================================================================================================
+
+--- ADNI-4 Blind Temporal Validation @ Fixed 85% ADNI-3 Sensitivity ---
+  Raw p-tau217                   | AUC=0.920 | OvSens=78.7% OvFPR=16.4% | eGFR<60 FPR= 30.6% (15/49, 95%CI 19.5-44.5%) | Sens= 93.3% (14/15, 95%CI 70.2-98.8%) | chi2=11.90 (p=0.0026)
+  p-tau217/AB42 Ratio            | AUC=0.938 | OvSens=81.9% OvFPR=14.5% | eGFR<60 FPR= 24.5% (12/49, 95%CI 14.6-38.1%) | Sens= 93.3% (14/15, 95%CI 70.2-98.8%) | chi2= 6.19 (p=0.0453)
+  eGFR-Stratified p-tau217       | AUC=0.925 | OvSens=77.7% OvFPR=16.4% | eGFR<60 FPR= 26.5% (13/49, 95%CI 16.2-40.3%) | Sens= 86.7% (13/15, 95%CI 62.1-96.3%) | chi2= 6.85 (p=0.0326)
+  Equation-Only p-tau217         | AUC=0.933 | OvSens=77.7% OvFPR=13.0% | eGFR<60 FPR= 20.4% (10/49, 95%CI 11.5-33.6%) | Sens= 86.7% (13/15, 95%CI 62.1-96.3%) | chi2= 3.90 (p=0.1422)
+  Parsimonious Clinical          | AUC=0.931 | OvSens=79.8% OvFPR=13.7% | eGFR<60 FPR= 18.4% ( 9/49, 95%CI 10.0-31.4%) | Sens= 86.7% (13/15, 95%CI 62.1-96.3%) | chi2= 2.78 (p=0.2487)
+  M1-Deploy (Uncorr)             | AUC=0.941 | OvSens=87.2% OvFPR=13.7% | eGFR<60 FPR= 22.4% (11/49, 95%CI 13.0-35.9%) | Sens= 86.7% (13/15, 95%CI 62.1-96.3%) | chi2= 5.00 (p=0.0821)
+  M2-Deploy (Calib)              | AUC=0.941 | OvSens=88.3% OvFPR=13.4% | eGFR<60 FPR= 22.4% (11/49, 95%CI 13.0-35.9%) | Sens= 86.7% (13/15, 95%CI 62.1-96.3%) | chi2= 5.23 (p=0.0730)

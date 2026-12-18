@@ -1,0 +1,59 @@
+====================================================================================================
+R1 #4: LAB-TO-PLASMA PROXIMITY SENSITIVITY & PERSISTENT CKD (>=2 eGFR<60, >=90d APART)
+====================================================================================================
+Creatinine-to-Plasma Gap (days, N=668): Median=32.0 (IQR 14.0-57.0)
+  <=7d: 152 (22.8%) | <=30d: 325 (48.7%) | <=90d: 584 (87.4%) | <=180d: 660 (98.8%)
+Reduced eGFR (<60) at anchor: N = 119 | With >=2 total ADNI creatinine labs: 74 | Confirmed persistent eGFR<60 (>=90d apart): 58 (48.7% of all, 78.4% of those with repeat labs)
+
+Lab-to-Plasma Proximity Sensitivity (Direct eGFR & BMI Effect on log p-tau217, Adjusted for Tau-PET, Centiloids, Age, Sex, APOE4):
+  Gap <= 365d (N=668, eGFR<60 n=119): eGFR beta=-0.0942 (SE=0.0127, p=3.34e-13, +9.9%/-10mL) | BMI beta=-0.0703 (p=4.75e-05)
+  Gap <= 180d (N=660, eGFR<60 n=119): eGFR beta=-0.0961 (SE=0.0128, p=1.69e-13, +10.1%/-10mL) | BMI beta=-0.0751 (p=1.89e-05)
+  Gap <=  90d (N=584, eGFR<60 n=104): eGFR beta=-0.1060 (SE=0.0135, p=1.70e-14, +11.2%/-10mL) | BMI beta=-0.0843 (p=4.27e-06)
+  Gap <=  60d (N=516, eGFR<60 n= 91): eGFR beta=-0.1139 (SE=0.0147, p=4.52e-14, +12.1%/-10mL) | BMI beta=-0.0960 (p=2.80e-06)
+  Gap <=  30d (N=325, eGFR<60 n= 58): eGFR beta=-0.1246 (SE=0.0188, p=1.61e-10, +13.3%/-10mL) | BMI beta=-0.1088 (p=4.19e-05)
+  Gap <=   7d (N=152, eGFR<60 n= 33): eGFR beta=-0.1192 (SE=0.0253, p=5.75e-06, +12.7%/-10mL) | BMI beta=-0.0683 (p=7.88e-02)
+
+====================================================================================================
+CROSS-TRACER VALIDATION (TRAIN FTP N=668 -> TEST MK-6240 + PI-2620, DEPLOYABLE MODELS)
+====================================================================================================
+External Cross-Tracer Cohort: N = 151 (MK-6240=98, PI-2620=53, 0 RID overlap)
+  Ext M0a: Raw p-tau217 (Youden)     | AUC=0.948
+      Overall   : FPR= 10.7% (13/122, 95%CI  6.3-17.4%) | Sens= 82.8% (24/29, 95%CI 65.5-92.4%)
+      eGFR < 60 : FPR= 23.5% ( 4/17, 95%CI  9.6-47.3%) | Sens= 75.0% ( 3/ 4, 95%CI 30.1-95.4%)
+      eGFR >=60 : FPR=  8.6% ( 9/105, 95%CI  4.6-15.5%) | Sens= 84.0% (21/25, 95%CI 65.3-93.6%)
+  Ext M0b: eGFR-Stratified Cutoffs   | AUC=0.948
+      Overall   : FPR= 14.8% (18/122, 95%CI  9.5-22.1%) | Sens= 89.7% (26/29, 95%CI 73.6-96.4%)
+      eGFR < 60 : FPR= 11.8% ( 2/17, 95%CI  3.3-34.3%) | Sens= 75.0% ( 3/ 4, 95%CI 30.1-95.4%)
+      eGFR >=60 : FPR= 15.2% (16/105, 95%CI  9.6-23.3%) | Sens= 92.0% (23/25, 95%CI 75.0-97.8%)
+  Ext M0c: Equation-Only (Youden)    | AUC=0.941
+      Overall   : FPR= 16.4% (20/122, 95%CI 10.9-24.0%) | Sens= 86.2% (25/29, 95%CI 69.4-94.5%)
+      eGFR < 60 : FPR= 29.4% ( 5/17, 95%CI 13.3-53.1%) | Sens= 50.0% ( 2/ 4, 95%CI 15.0-85.0%)
+      eGFR >=60 : FPR= 14.3% (15/105, 95%CI  8.9-22.2%) | Sens= 92.0% (23/25, 95%CI 75.0-97.8%)
+  Ext M0c-Ord: Eq-Only (P>=0.5)      | AUC=0.941
+      Overall   : FPR=  4.9% ( 6/122, 95%CI  2.3-10.3%) | Sens= 69.0% (20/29, 95%CI 50.8-82.7%)
+      eGFR < 60 : FPR=  0.0% ( 0/17, 95%CI  0.0-18.4%) | Sens= 25.0% ( 1/ 4, 95%CI  4.6-69.9%)
+      eGFR >=60 : FPR=  5.7% ( 6/105, 95%CI  2.6-11.9%) | Sens= 76.0% (19/25, 95%CI 56.6-88.5%)
+  Ext M0d: Parsim Clin (P>=0.5)      | AUC=0.940
+      Overall   : FPR=  4.9% ( 6/122, 95%CI  2.3-10.3%) | Sens= 69.0% (20/29, 95%CI 50.8-82.7%)
+      eGFR < 60 : FPR=  0.0% ( 0/17, 95%CI  0.0-18.4%) | Sens= 25.0% ( 1/ 4, 95%CI  4.6-69.9%)
+      eGFR >=60 : FPR=  5.7% ( 6/105, 95%CI  2.6-11.9%) | Sens= 76.0% (19/25, 95%CI 56.6-88.5%)
+  Ext M1-Deploy Uncorr (P>=0.5)      | AUC=0.966
+      Overall   : FPR=  5.7% ( 7/122, 95%CI  2.8-11.4%) | Sens= 79.3% (23/29, 95%CI 61.6-90.2%)
+      eGFR < 60 : FPR=  0.0% ( 0/17, 95%CI  0.0-18.4%) | Sens= 50.0% ( 2/ 4, 95%CI 15.0-85.0%)
+      eGFR >=60 : FPR=  6.7% ( 7/105, 95%CI  3.3-13.1%) | Sens= 84.0% (21/25, 95%CI 65.3-93.6%)
+  Ext M2-Deploy Calib (P>=0.5)       | AUC=0.963
+      Overall   : FPR=  4.1% ( 5/122, 95%CI  1.8- 9.2%) | Sens= 79.3% (23/29, 95%CI 61.6-90.2%)
+      eGFR < 60 : FPR=  0.0% ( 0/17, 95%CI  0.0-18.4%) | Sens= 50.0% ( 2/ 4, 95%CI 15.0-85.0%)
+      eGFR >=60 : FPR=  4.8% ( 5/105, 95%CI  2.1-10.7%) | Sens= 84.0% (21/25, 95%CI 65.3-93.6%)
+
+====================================================================================================
+R2 #5: EXACT LONGITUDINAL DEMENTIA PROGRESSION AUDIT IN REDUCED eGFR (eGFR < 60)
+====================================================================================================
+Non-demented w/ follow-up: N=488, Conversions=35 | eGFR<60: N=80, Conversions=6
+  M0a: Raw p-tau217 (Youden)           | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 28.4% (21/74, 95%CI 19.4-39.5%)
+  M0b: eGFR-Stratified Cutoffs         | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 16.2% (12/74, 95%CI  9.5-26.2%)
+  M0c: Equation-Only (Youden)          | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 21.6% (16/74, 95%CI 13.8-32.3%)
+  M0c-Ord: Equation-Only (P>=0.5)      | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm=  6.8% ( 5/74, 95%CI  2.9-14.9%)
+  M0d: Parsimonious Clinical (P>=0.5)  | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm=  4.1% ( 3/74, 95%CI  1.4-11.3%)
+  M1-Deploy: Uncorr Multivar (P>=0.5)  | Sens= 83.3% ( 5/ 6, 95%CI 43.6-97.0%) | FP Alarm= 13.5% (10/74, 95%CI  7.5-23.1%)
+  M2-Deploy: Calib Multivar (P>=0.5)   | Sens= 66.7% ( 4/ 6, 95%CI 30.0-90.3%) | FP Alarm=  6.8% ( 5/74, 95%CI  2.9-14.9%)
